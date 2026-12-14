@@ -1,0 +1,764 @@
+
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Vinyl Store | Música en vinilo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #65439A;
+            --purple-dark: #40265F;
+            --purple-light: #F0EAF7;
+            --yellow: #F4D34E;
+            --white: #FFFFFF;
+            --background: #FAF9FC;
+            --text: #292332;
+            --muted: #918A9A;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            margin: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* TOP BAR */
+
+        .top-bar {
+            background: var(--purple-dark);
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 12px;
+            letter-spacing: .5px;
+        }
+
+        .top-bar span {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 18px 0;
+            border-bottom: 1px solid #EEEAF2;
+        }
+
+        .brand {
+            color: var(--purple);
+            font-weight: 800;
+            font-size: 25px;
+            letter-spacing: -1.5px;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #D5AD25;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #615A6A;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .logout-btn {
+            border: 1px solid #E5DDED;
+            background: white;
+            color: var(--purple);
+            padding: 9px 19px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .logout-btn:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            margin-top: 35px;
+            background: var(--purple);
+            color: white;
+            border-radius: 24px;
+            min-height: 390px;
+            padding: 65px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 570px;
+        }
+
+        .hero-tag {
+            background: rgba(244,211,78,.16);
+            color: var(--yellow);
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 61px);
+            line-height: 1.12;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            color: #E4D9F0;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 20px 0 28px;
+            max-width: 440px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: var(--yellow);
+            color: #35264B;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 800;
+            transition: .3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        /* DISCO DECORATIVO */
+
+        .record {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            right: 9%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: repeating-radial-gradient(
+                circle,
+                #29232F 0px,
+                #29232F 3px,
+                #39313F 4px,
+                #29232F 6px
+            );
+            box-shadow: 0 20px 50px rgba(0,0,0,.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .record::before {
+            content: "";
+            position: absolute;
+            width: 115px;
+            height: 115px;
+            background: var(--yellow);
+            border-radius: 50%;
+        }
+
+        .record::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 13px;
+            background: #39264E;
+            border-radius: 50%;
+        }
+
+        .record-label {
+            position: absolute;
+            z-index: 1;
+            font-size: 11px;
+            font-weight: 800;
+            color: #39264E;
+            letter-spacing: 2px;
+            transform: translateY(-22px);
+        }
+
+        /* CATALOGO */
+
+        .catalogo {
+            padding: 75px 0 55px;
+        }
+
+        .section-label {
+            color: var(--purple);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .catalog-count {
+            background: var(--purple-light);
+            color: var(--purple);
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* PRODUCT CARDS */
+
+        .vinyl-card {
+            background: white;
+            border: 1px solid #F0EDF3;
+            border-radius: 17px;
+            overflow: hidden;
+            height: 100%;
+            transition: .3s ease;
+            box-shadow: 0 5px 18px rgba(50,30,70,.035);
+        }
+
+        .vinyl-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(50,30,70,.11);
+            border-color: #E2D7EF;
+        }
+
+        .image-container {
+            position: relative;
+            padding: 14px 14px 0;
+            background: white;
+        }
+
+        .vinyl-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 11px;
+            background: #F0EDF3;
+            transition: .4s;
+        }
+
+        .vinyl-card:hover .vinyl-img {
+            transform: scale(1.015);
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: var(--yellow);
+            color: #3C3047;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .sold-badge {
+            background: #ECE8EF;
+            color: #746B7B;
+        }
+
+        .card-body {
+            padding: 19px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .vinyl-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .vinyl-artist {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .card-divider {
+            border-top: 1px solid #F0EDF3;
+            margin-bottom: 14px;
+        }
+
+        .price-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .vinyl-price {
+            color: var(--purple);
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .stock-info {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 16px;
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: var(--yellow);
+            color: #35264B;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .3s;
+            margin-top: auto;
+        }
+
+        .buy-btn:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .sold-btn {
+            display: block;
+            text-align: center;
+            background: #F0EDF3;
+            color: #948A9B;
+            padding: 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: not-allowed;
+            margin-top: auto;
+        }
+
+        /* EMPTY STATE */
+
+        .empty {
+            background: white;
+            border: 1px solid #EEEAF2;
+            border-radius: 18px;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .empty h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--purple);
+        }
+
+        .empty p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* BANNER INFERIOR */
+
+        .bottom-banner {
+            background: #F0EAF7;
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 70px;
+            text-align: center;
+        }
+
+        .bottom-banner h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--purple-dark);
+        }
+
+        .bottom-banner p {
+            color: #766B80;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--purple-dark);
+            color: white;
+            padding: 40px 0 22px;
+        }
+
+        .footer-brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .footer-brand span {
+            color: var(--yellow);
+        }
+
+        .footer-text {
+            color: #D0C3DF;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.13);
+            margin-top: 25px;
+            padding-top: 20px;
+            color: #C7B9D6;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 45px 28px;
+                min-height: 390px;
+            }
+
+            .record {
+                width: 200px;
+                height: 200px;
+                right: -65px;
+                top: 75%;
+                opacity: .25;
+            }
+
+            .record::before {
+                width: 70px;
+                height: 70px;
+            }
+
+            .record-label {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .brand {
+                font-size: 21px;
+            }
+
+            .logout-btn {
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+        <span>VINYL STORE</span> — La música nunca pasa de moda.
+    </div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <a href="#inicio" class="brand">
+                VINYL<span>.</span>STORE
+            </a>
+
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#catalogo">Catálogo</a>
+            </div>
+
+            <form action="{% url 'logout' %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    DESCUBRE EL SONIDO ORIGINAL
+                </span>
+
+                <h1>
+                    Hay música que merece ser <span>vivida.</span>
+                </h1>
+
+                <p>
+                    Explora nuestra colección de vinilos.
+                    Álbumes inolvidables, artistas únicos
+                    y el placer de escuchar música de verdad.
+                </p>
+
+                <a href="#catalogo" class="hero-btn">
+                    Explorar colección →
+                </a>
+
+            </div>
+
+            <div class="record">
+                <span class="record-label">VINYL STORE</span>
+            </div>
+
+        </section>
+
+        <!-- CATALOGO -->
+
+        <section class="catalogo" id="catalogo">
+
+            <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-4">
+
+                <div>
+                    <div class="section-label">
+                        NUESTRA COLECCIÓN
+                    </div>
+
+                    <h2 class="section-title">
+                        Explora los vinilos
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Encuentra ese álbum que no puede faltar en tu colección.
+                    </p>
+                </div>
+
+                {% if vinilos %}
+                <span class="catalog-count">
+                    {{ vinilos|length }} álbumes disponibles
+                </span>
+                {% endif %}
+
+            </div>
+
+            {% if vinilos %}
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+                {% for v in vinilos %}
+
+                <div class="col">
+
+                    <div class="vinyl-card">
+
+                        <div class="image-container">
+
+                            <img
+                                class="vinyl-img"
+                                src="media/{{ v.imagen }}"
+                                alt="{{ v.tituloAlbum }}"
+                            >
+
+                            {% if v.stock == 0 %}
+                                <span class="stock-badge sold-badge">
+                                    Agotado
+                                </span>
+                            {% else %}
+                                <span class="stock-badge">
+                                    Disponible
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <h5 class="vinyl-title">
+                                {{ v.tituloAlbum }}
+                            </h5>
+
+                            <p class="vinyl-artist">
+                                {{ v.artista }} · {{ v.anno }}
+                            </p>
+
+                            <div class="card-divider"></div>
+
+                            <span class="price-label">
+                                Precio
+                            </span>
+
+                            <div class="vinyl-price">
+                                ${{ v.precio }}
+                            </div>
+
+                            <p class="stock-info">
+                                Unidades disponibles: {{ v.stock }}
+                            </p>
+
+                            {% if v.stock == 0 %}
+
+                                <span class="sold-btn">
+                                    Producto agotado
+                                </span>
+
+                            {% else %}
+
+                                <a
+                                    href="comprar/{{ v.id }}"
+                                    class="buy-btn"
+                                >
+                                    Comprar vinilo →
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+
+                <div class="empty-icon">♫</div>
+
+                <h3>Próximamente nuevos vinilos</h3>
+
+                <p>
+                    Estamos preparando nuestra colección.
+                    Vuelve pronto para descubrir nuevos álbumes.
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- BANNER INFERIOR -->
+
+        <section class="bottom-banner">
+
+            <h3>La música se siente diferente en vinilo.</h3>
+
+            <p>
+                Descubre, colecciona y disfruta tus álbumes favoritos.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container text-center">
+
+            <div class="footer-brand">
+                VINYL<span>.</span>STORE
+            </div>
+
+            <p class="footer-text">
+                Una experiencia para quienes aman la música.
+            </p>
+
+            <div class="footer-bottom">
+                © 2026 Vinyl Store · Todos los derechos reservados.
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

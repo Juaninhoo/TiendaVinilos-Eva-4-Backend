@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket | Vinyl Store</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root{--p:#6a45a1;--p2:#7e57b8;--pd:#33205c;--pl:#f1ecf9;--y:#f5d04a;--y2:#ffe27a;--bg:#faf9fc;--ink:#1e1630;--mut:#6f6785;--line:#ece8f4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Playfair Display',Georgia,serif}
+a{text-decoration:none}
+.wrap{max-width:1215px;margin:0 auto;padding:0 20px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.nav-top{position:sticky;top:0;z-index:50;background:rgba(250,249,252,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--pd);font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.35rem}
+.brand:hover{color:var(--pd)}
+.brand b{color:var(--p)}
+.mini{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle,#2a1d44 0 6%,var(--y) 7% 30%,#1b1526 31% 34%,transparent 35%),repeating-radial-gradient(circle,#1d1829 0 1.5px,#2a2438 2.5px 3.5px);animation:spin 6s linear infinite}
+.nav-r{display:flex;align-items:center;gap:.7rem}
+.who{background:var(--pl);color:var(--p);font-weight:600;font-size:.82rem;padding:.4rem .95rem;border-radius:999px}
+.nav-r form{margin:0}
+
+.btn-y,.btn-p,.btn-line,.btn-out{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font-family:inherit;font-weight:600;font-size:.92rem;border-radius:12px;padding:.8rem 1.4rem;cursor:pointer;transition:.25s;border:2px solid transparent;text-decoration:none}
+.btn-y{background:var(--y);color:var(--pd)}
+.btn-y:hover{background:var(--y2);transform:translateY(-2px);box-shadow:0 10px 22px rgba(245,208,74,.45);color:var(--pd)}
+.btn-p{background:var(--p);color:#fff}
+.btn-p:hover{background:var(--pd);transform:translateY(-2px);color:#fff}
+.btn-p.disabled{background:#e4e0ec;color:#9a93ad;pointer-events:none}
+.btn-line{background:#fff;border-color:var(--line);color:var(--p)}
+.btn-line:hover{border-color:var(--p);background:var(--pl);color:var(--p)}
+.btn-out{background:transparent;border-color:var(--line);color:var(--mut);padding:.45rem 1rem;font-size:.82rem;border-radius:999px}
+.btn-out:hover{border-color:var(--p);color:var(--p)}
+
+.chip{display:inline-block;background:var(--pl);color:var(--p);border-radius:999px;padding:.18rem .7rem;font-size:.72rem;font-weight:600;margin:0 .3rem .35rem 0}
+.disc{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#2a1d44 0 3%,var(--y) 4% 15%,#1b1526 16% 18%,transparent 19%),conic-gradient(from 0deg,rgba(255,255,255,.16),transparent 25%,rgba(255,255,255,.16) 50%,transparent 75%,rgba(255,255,255,.16)),repeating-radial-gradient(circle,#1d1829 0 2px,#2a2438 3px 4px);box-shadow:0 8px 18px rgba(20,8,45,.35)}
+.eyebrow{display:block;color:var(--p);font-weight:700;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.5rem}
+.foot{margin-top:4.5rem;background:var(--pd);color:#cfc3ea;padding:1.7rem 0;text-align:center;font-size:.85rem;border-top:4px solid var(--y)}
+
+.ticket{max-width:780px;margin:2.4rem auto 0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 24px 56px rgba(51,32,92,.2);border:1px solid var(--line)}
+.t-head{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;padding:1.7rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.t-head::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-110px;background:radial-gradient(circle,rgba(245,208,74,.4),transparent 70%)}
+.t-head small{display:block;letter-spacing:.22em;color:var(--y);font-weight:700;font-size:.68rem;text-transform:uppercase}
+.t-head h1{margin:.3rem 0 0;font-weight:800;font-size:2.1rem}
+.t-head .mini{width:68px;height:68px;position:relative;z-index:1}
+.t-body{display:flex;gap:1.8rem;padding:2rem;flex-wrap:wrap}
+.t-cover{width:170px;height:170px;object-fit:cover;border-radius:16px;box-shadow:0 12px 24px rgba(30,22,48,.3)}
+.t-info{flex:1;min-width:220px}
+.t-info h2{font-weight:800;font-size:1.6rem;margin:0;line-height:1.2}
+.t-info .artist{color:var(--p);font-weight:600;margin:.2rem 0 .7rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.2rem;font-size:.92rem;margin:.9rem 0 0}
+.kv dt{color:var(--mut);font-weight:500}
+.kv dd{margin:0;font-weight:600}
+.perf{position:relative;border-top:3px dashed #d9cdee;margin:0 1.6rem}
+.perf::before,.perf::after{content:"";position:absolute;top:-17px;width:30px;height:30px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.perf::before{left:-47px}
+.perf::after{right:-47px}
+.t-totals{padding:1.5rem 2rem 2rem}
+.row-t{display:flex;justify-content:space-between;padding:.3rem 0;color:var(--mut);font-size:.95rem}
+.row-t.final{margin-top:.8rem;background:var(--y);color:var(--pd);border-radius:16px;padding:1rem 1.3rem;font-weight:700;font-size:1.3rem}
+.row-t.final span:last-child{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:1.7rem}
+.note{margin:1.3rem 0 0;text-align:center;color:var(--mut);font-size:.88rem}
+.t-actions{display:flex;justify-content:center;gap:.8rem;margin-top:1.8rem}
+@media print{.nav-top,.t-actions,.foot{display:none}.ticket{box-shadow:none;margin-top:0}}
+  </style>
+</head>
+
+<body>
+  <nav class="nav-top">
+    <div class="wrap nav-in">
+      <a class="brand" href="/"><span class="mini"></span>Vinyl <b>Store</b></a>
+      {% if user.is_authenticated %}
+      <div class="nav-r">
+        <span class="who">{{ user.username }}</span>
+        <form action="{% url 'logout' %}" method="POST">
+          {% csrf_token %}
+          <button type="submit" class="btn-out">Cerrar sesión</button>
+        </form>
+      </div>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="ticket">
+      <div class="t-head">
+        <div>
+          <small>Ticket de compra</small>
+          <h1>N° {{ venta.id }}</h1>
+        </div>
+        <span class="mini"></span>
+      </div>
+      <div class="t-body">
+        <img class="t-cover" src="/media/{{ venta.vinilo.imagen }}" alt="{{ venta.vinilo.tituloAlbum }}">
+        <div class="t-info">
+          <h2>{{ venta.vinilo.tituloAlbum }}</h2>
+          <div class="artist">{{ venta.vinilo.artista }}</div>
+          <span class="chip">{{ venta.vinilo.color }}</span>
+          <span class="chip">{{ venta.vinilo.anno }}</span>
+          <dl class="kv">
+            <dt>Cliente</dt><dd>{{ venta.cliente }}</dd>
+            <dt>Fecha</dt><dd>{{ venta.fecha }}</dd>
+            <dt>Cantidad</dt><dd>{{ venta.cantidad }}</dd>
+            {% if venta.codigo %}
+            <dt>Código</dt><dd>{{ venta.codigo }}</dd>
+            {% endif %}
+          </dl>
+        </div>
+      </div>
+      <div class="perf"></div>
+      <div class="t-totals">
+        <div class="row-t"><span>Total original</span><span>$ {{ venta.total_original }}</span></div>
+        <div class="row-t"><span>Total descuento</span><span>- $ {{ venta.total_descuento }}</span></div>
+        <div class="row-t final"><span>Total final</span><span>$ {{ venta.total_final }}</span></div>
+        <p class="note">Debe presentar este ticket al retirar</p>
+      </div>
+    </div>
+    <div class="t-actions">
+      <a class="btn-line" href="/">Volver al catálogo</a>
+      <button type="button" class="btn-y" onclick="window.print()">Imprimir ticket</button>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">Vinyl Store · Todos los derechos reservados</div>
+  </footer>
+
+</body>
+
+</html>
